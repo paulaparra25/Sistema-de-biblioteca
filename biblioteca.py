@@ -690,309 +690,310 @@ def procesar_solicitudes(biblioteca, solicitudes):
 
 
 
-# Crear un entorno independiente para las pruebas
-catalogo_pruebas = Catalogo()
-canal_pruebas = NotificadorConsola()
+    # Crear un entorno independiente para las pruebas
+if __name__ == "__main__":
+    catalogo_pruebas = Catalogo()
+    canal_pruebas = NotificadorConsola()
 
-politicas_prueba = {
-    "estudiante": MultaEstudiante(),
-    "docente": MultaDocente(),
-    "externo": MultaExterno(),
-    "investigador": MultaInvestigador()
-}
+    politicas_prueba = {
+        "estudiante": MultaEstudiante(),
+        "docente": MultaDocente(),
+        "externo": MultaExterno(),
+        "investigador": MultaInvestigador()
+    }
 
-biblioteca_pruebas = Biblioteca(
-    "Biblioteca de Pruebas",
-    catalogo_pruebas,
-    politicas_prueba,
-    canal_pruebas
-)
-
-
-
-politicas_prueba = [
-    MultaEstudiante(),
-    MultaDocente(),
-    MultaExterno(),
-    MultaInvestigador()
-]
-
-for politica in politicas_prueba:
-    print(
-        f"{type(politica).__name__}: "
-        f"${politica.calcular_multa(5)}"
+    biblioteca_pruebas = Biblioteca(
+        "Biblioteca de Pruebas",
+        catalogo_pruebas,
+        politicas_prueba,
+        canal_pruebas
     )
 
 
 
-# Crear libros físicos
-libro1 = LibroFisico(
-    "Cien años de soledad",
-    "Gabriel García Márquez",
-    "Novela",
-    1967,
-    "ISBN-PRUEBA-001",
-    ejemplares_totales=5
-)
+    politicas_prueba = [
+        MultaEstudiante(),
+        MultaDocente(),
+        MultaExterno(),
+        MultaInvestigador()
+    ]
 
-libro2 = LibroFisico(
-    "Introducción a Python",
-    "Autor de prueba",
-    "Programación",
-    2024,
-    "ISBN-PRUEBA-002",
-    ejemplares_totales=3
-)
-
-# Agregar materiales a la biblioteca
-biblioteca_pruebas.agregar_material(libro1)
-biblioteca_pruebas.agregar_material(libro2)
-
-# Consultar materiales registrados
-for material in biblioteca_pruebas.catalogo:
-    print(material.titulo, "-", material.isbn)
+    for politica in politicas_prueba:
+        print(
+            f"{type(politica).__name__}: "
+            f"${politica.calcular_multa(5)}"
+        )
 
 
 
-# Buscar un material existente
-material_encontrado = catalogo_pruebas.buscar_material(
-    "ISBN-PRUEBA-001"
-)
-
-print("Material encontrado:", material_encontrado.titulo)
-
-# Buscar un ISBN inexistente
-try:
-    catalogo_pruebas.buscar_material("ISBN-NO-EXISTE")
-
-except MaterialNoEncontradoError as error:
-    print("Excepción capturada:", error)
-    print("Causa original:", type(error.__cause__).__name__)
-
-
-# Crear usuarios de prueba
-estudiante_prueba = Estudiante(
-    "Camila Ruiz",
-    "1093812345",
-    "camila@universidad.edu",
-    "EST-001"
-)
-
-docente_prueba = Docente(
-    "Carlos Pérez",
-    "1093812346",
-    "carlos@universidad.edu",
-    "DOC-001"
-)
-
-externo_prueba = Externo(
-    "Laura Gómez",
-    "1093812347",
-    "laura@gmail.com",
-    "Empresa externa"
-)
-
-investigador_prueba = Investigador(
-    "Andrés López",
-    "1093812348",
-    "andres@universidad.edu"
-)
-
-usuarios_prueba = [
-    estudiante_prueba,
-    docente_prueba,
-    externo_prueba,
-    investigador_prueba
-]
-
-for usuario in usuarios_prueba:
-    print(
-        f"{usuario.nombre} | "
-        f"Tipo: {usuario.tipo} | "
-        f"Límite: {usuario.limite_prestamos()}"
+    # Crear libros físicos
+    libro1 = LibroFisico(
+        "Cien años de soledad",
+        "Gabriel García Márquez",
+        "Novela",
+        1967,
+        "ISBN-PRUEBA-001",
+        ejemplares_totales=5
     )
 
+    libro2 = LibroFisico(
+        "Introducción a Python",
+        "Autor de prueba",
+        "Programación",
+        2024,
+        "ISBN-PRUEBA-002",
+        ejemplares_totales=3
+    )
 
+    # Agregar materiales a la biblioteca
+    biblioteca_pruebas.agregar_material(libro1)
+    biblioteca_pruebas.agregar_material(libro2)
 
-# Realizar un préstamo
-prestamo_prueba = biblioteca_pruebas.prestar(
-    "ISBN-PRUEBA-001",
-    estudiante_prueba
-)
-
-# Consultar los resultados
-print("\nInformación del préstamo:")
-print(prestamo_prueba)
-
-print("Préstamo activo:", prestamo_prueba.activo)
-print("Ejemplares disponibles:", libro1.ejemplares_disponibles)
-
-"""**Prueba de devolución de materiales y cálculo de multas**
-
-Se simula la devolución de un material después de cinco días de retraso respecto a la fecha esperada. El objetivo es comprobar que la biblioteca calcule los días de retraso, consulte la política correspondiente al usuario y determine el valor de la multa.
-
-También se verifica que el préstamo cambie a estado devuelto y que el ejemplar vuelva a estar disponible en el catálogo.
-"""
-
-# Simular una devolución con 5 días de retraso
-fecha_tardia = (
-    prestamo_prueba.fecha_devolucion_esperada
-    + timedelta(days=5)
-)
-
-# Registrar la devolución
-multa_prueba = biblioteca_pruebas.devolver(
-    prestamo_prueba,
-    fecha_tardia
-)
-
-print("\nResultados de la devolución:")
-print("Multa calculada:", multa_prueba)
-print("Préstamo activo:", prestamo_prueba.activo)
-print("Ejemplares disponibles:", libro1.ejemplares_disponibles)
+    # Consultar materiales registrados
+    for material in biblioteca_pruebas.catalogo:
+        print(material.titulo, "-", material.isbn)
 
 
 
-# Crear un libro sin ejemplares disponibles
-libro_agotado = LibroFisico(
-    "Libro sin disponibilidad",
-    "Autor de prueba",
-    "Consulta",
-    2020,
-    "ISBN-PRUEBA-AGOTADO",
-    ejemplares_totales=0
-)
+    # Buscar un material existente
+    material_encontrado = catalogo_pruebas.buscar_material(
+        "ISBN-PRUEBA-001"
+    )
 
-biblioteca_pruebas.agregar_material(libro_agotado)
+    print("Material encontrado:", material_encontrado.titulo)
 
-# Intentar realizar el préstamo
-try:
-    biblioteca_pruebas.prestar(
-        "ISBN-PRUEBA-AGOTADO",
+    # Buscar un ISBN inexistente
+    try:
+        catalogo_pruebas.buscar_material("ISBN-NO-EXISTE")
+
+    except MaterialNoEncontradoError as error:
+        print("Excepción capturada:", error)
+        print("Causa original:", type(error.__cause__).__name__)
+
+
+    # Crear usuarios de prueba
+    estudiante_prueba = Estudiante(
+        "Camila Ruiz",
+        "1093812345",
+        "camila@universidad.edu",
+        "EST-001"
+    )
+
+    docente_prueba = Docente(
+        "Carlos Pérez",
+        "1093812346",
+        "carlos@universidad.edu",
+        "DOC-001"
+    )
+
+    externo_prueba = Externo(
+        "Laura Gómez",
+        "1093812347",
+        "laura@gmail.com",
+        "Empresa externa"
+    )
+
+    investigador_prueba = Investigador(
+        "Andrés López",
+        "1093812348",
+        "andres@universidad.edu"
+    )
+
+    usuarios_prueba = [
+        estudiante_prueba,
+        docente_prueba,
+        externo_prueba,
+        investigador_prueba
+    ]
+
+    for usuario in usuarios_prueba:
+        print(
+            f"{usuario.nombre} | "
+            f"Tipo: {usuario.tipo} | "
+            f"Límite: {usuario.limite_prestamos()}"
+        )
+
+
+
+    # Realizar un préstamo
+    prestamo_prueba = biblioteca_pruebas.prestar(
+        "ISBN-PRUEBA-001",
         estudiante_prueba
     )
 
-except SinEjemplaresError as error:
-    print("Excepción capturada:", error)
+    # Consultar los resultados
+    print("\nInformación del préstamo:")
+    print(prestamo_prueba)
+
+    print("Préstamo activo:", prestamo_prueba.activo)
+    print("Ejemplares disponibles:", libro1.ejemplares_disponibles)
+
+    """**Prueba de devolución de materiales y cálculo de multas**
+
+    Se simula la devolución de un material después de cinco días de retraso respecto a la fecha esperada. El objetivo es comprobar que la biblioteca calcule los días de retraso, consulte la política correspondiente al usuario y determine el valor de la multa.
+
+    También se verifica que el préstamo cambie a estado devuelto y que el ejemplar vuelva a estar disponible en el catálogo.
+    """
+
+    # Simular una devolución con 5 días de retraso
+    fecha_tardia = (
+        prestamo_prueba.fecha_devolucion_esperada
+        + timedelta(days=5)
+    )
+
+    # Registrar la devolución
+    multa_prueba = biblioteca_pruebas.devolver(
+        prestamo_prueba,
+        fecha_tardia
+    )
+
+    print("\nResultados de la devolución:")
+    print("Multa calculada:", multa_prueba)
+    print("Préstamo activo:", prestamo_prueba.activo)
+    print("Ejemplares disponibles:", libro1.ejemplares_disponibles)
 
 
 
-# Crear cuatro libros para la prueba
-for numero in range(1, 5):
-    libro = LibroFisico(
-        f"Libro límite {numero}",
+    # Crear un libro sin ejemplares disponibles
+    libro_agotado = LibroFisico(
+        "Libro sin disponibilidad",
         "Autor de prueba",
-        "Prueba",
+        "Consulta",
+        2020,
+        "ISBN-PRUEBA-AGOTADO",
+        ejemplares_totales=0
+    )
+
+    biblioteca_pruebas.agregar_material(libro_agotado)
+
+    # Intentar realizar el préstamo
+    try:
+        biblioteca_pruebas.prestar(
+            "ISBN-PRUEBA-AGOTADO",
+            estudiante_prueba
+        )
+
+    except SinEjemplaresError as error:
+        print("Excepción capturada:", error)
+
+
+
+    # Crear cuatro libros para la prueba
+    for numero in range(1, 5):
+        libro = LibroFisico(
+            f"Libro límite {numero}",
+            "Autor de prueba",
+            "Prueba",
+            2025,
+            f"ISBN-LIMITE-{numero}",
+            ejemplares_totales=2
+        )
+
+        biblioteca_pruebas.agregar_material(libro)
+
+    # Crear un estudiante nuevo
+    estudiante_limite = Estudiante(
+        "Juan Torres",
+        "1093812350",
+        "juan@universidad.edu",
+        "EST-002"
+    )
+
+    # Realizar los tres préstamos permitidos
+    for numero in range(1, 4):
+        biblioteca_pruebas.prestar(
+            f"ISBN-LIMITE-{numero}",
+            estudiante_limite
+        )
+
+    print(
+        "Préstamos activos:",
+        len(biblioteca_pruebas.prestamos_activos_de(estudiante_limite))
+    )
+
+    # Intentar realizar un cuarto préstamo
+    try:
+        biblioteca_pruebas.prestar(
+            "ISBN-LIMITE-4",
+            estudiante_limite
+        )
+
+    except LimitePrestamosError as error:
+        print("Excepción capturada:", error)
+
+
+
+    try:
+        biblioteca_pruebas.devolver(prestamo_prueba)
+
+    except PrestamoYaDevueltoError as error:
+        print("Excepción capturada:", error)
+
+
+
+    # Crear un libro para la solicitud válida
+    libro_solicitud = LibroFisico(
+        "Aprendiendo Python",
+        "Autor de prueba",
+        "Programación",
         2025,
-        f"ISBN-LIMITE-{numero}",
+        "ISBN-SOLICITUD-001",
         ejemplares_totales=2
     )
 
-    biblioteca_pruebas.agregar_material(libro)
+    biblioteca_pruebas.agregar_material(libro_solicitud)
 
-# Crear un estudiante nuevo
-estudiante_limite = Estudiante(
-    "Juan Torres",
-    "1093812350",
-    "juan@universidad.edu",
-    "EST-002"
-)
-
-# Realizar los tres préstamos permitidos
-for numero in range(1, 4):
-    biblioteca_pruebas.prestar(
-        f"ISBN-LIMITE-{numero}",
-        estudiante_limite
+    # Crear un material agotado
+    libro_solicitud_agotado = LibroFisico(
+        "Libro agotado para solicitudes",
+        "Autor de prueba",
+        "Consulta",
+        2025,
+        "ISBN-SOLICITUD-002",
+        ejemplares_totales=0
     )
 
-print(
-    "Préstamos activos:",
-    len(biblioteca_pruebas.prestamos_activos_de(estudiante_limite))
-)
+    biblioteca_pruebas.agregar_material(libro_solicitud_agotado)
 
-# Intentar realizar un cuarto préstamo
-try:
-    biblioteca_pruebas.prestar(
-        "ISBN-LIMITE-4",
-        estudiante_limite
+    # Crear un usuario nuevo
+    docente_solicitudes = Docente(
+        "Pedro Ramírez",
+        "1093812351",
+        "pedro@universidad.edu",
+        "DOC-002"
     )
 
-except LimitePrestamosError as error:
-    print("Excepción capturada:", error)
+    # Crear las solicitudes
+    solicitudes_prueba = [
+        {
+            "isbn": "ISBN-SOLICITUD-001",
+            "usuario": docente_solicitudes
+        },
+        {
+            "isbn": "ISBN-NO-EXISTE",
+            "usuario": docente_solicitudes
+        },
+        {
+            "isbn": "ISBN-SOLICITUD-002",
+            "usuario": docente_solicitudes
+        }
+    ]
+
+    # Procesar las solicitudes
+    procesar_solicitudes(
+        biblioteca_pruebas,
+        solicitudes_prueba
+    )
 
 
+    # Crear un nuevo préstamo para generar el comprobante
+    prestamo_comprobante = biblioteca_pruebas.prestar(
+        "ISBN-SOLICITUD-001",
+        docente_solicitudes
+    )
 
-try:
-    biblioteca_pruebas.devolver(prestamo_prueba)
+    # Crear el comprobante
+    comprobante = ComprobantePrestamo(prestamo_comprobante)
 
-except PrestamoYaDevueltoError as error:
-    print("Excepción capturada:", error)
-
-
-
-# Crear un libro para la solicitud válida
-libro_solicitud = LibroFisico(
-    "Aprendiendo Python",
-    "Autor de prueba",
-    "Programación",
-    2025,
-    "ISBN-SOLICITUD-001",
-    ejemplares_totales=2
-)
-
-biblioteca_pruebas.agregar_material(libro_solicitud)
-
-# Crear un material agotado
-libro_solicitud_agotado = LibroFisico(
-    "Libro agotado para solicitudes",
-    "Autor de prueba",
-    "Consulta",
-    2025,
-    "ISBN-SOLICITUD-002",
-    ejemplares_totales=0
-)
-
-biblioteca_pruebas.agregar_material(libro_solicitud_agotado)
-
-# Crear un usuario nuevo
-docente_solicitudes = Docente(
-    "Pedro Ramírez",
-    "1093812351",
-    "pedro@universidad.edu",
-    "DOC-002"
-)
-
-# Crear las solicitudes
-solicitudes_prueba = [
-    {
-        "isbn": "ISBN-SOLICITUD-001",
-        "usuario": docente_solicitudes
-    },
-    {
-        "isbn": "ISBN-NO-EXISTE",
-        "usuario": docente_solicitudes
-    },
-    {
-        "isbn": "ISBN-SOLICITUD-002",
-        "usuario": docente_solicitudes
-    }
-]
-
-# Procesar las solicitudes
-procesar_solicitudes(
-    biblioteca_pruebas,
-    solicitudes_prueba
-)
-
-
-# Crear un nuevo préstamo para generar el comprobante
-prestamo_comprobante = biblioteca_pruebas.prestar(
-    "ISBN-SOLICITUD-001",
-    docente_solicitudes
-)
-
-# Crear el comprobante
-comprobante = ComprobantePrestamo(prestamo_comprobante)
-
-# Mostrar el comprobante
-print(comprobante)
+    # Mostrar el comprobante
+    print(comprobante)
