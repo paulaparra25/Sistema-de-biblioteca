@@ -639,27 +639,29 @@ class CanalNotificacion(Protocol):
 
 
 
-# Crear el catálogo
-catalogo = Catalogo()
+def crear_biblioteca():
+    catalogo = Catalogo()
 
-# Crear el canal de notificación
-canal = NotificadorConsola()
+    # Crear el canal de notificación
+    canal = NotificadorConsola()
 
-# Crear las políticas de multas
-politicas = {
-    "estudiante": MultaEstudiante(),
-    "docente": MultaDocente(),
-    "externo": MultaExterno(),
-    "investigador": MultaInvestigador()
-}
+    # Crear las políticas de multas
+    politicas = {
+        "estudiante": MultaEstudiante(),
+        "docente": MultaDocente(),
+        "externo": MultaExterno(),
+        "investigador": MultaInvestigador()
+    }
 
-# Crear la biblioteca
-biblioteca = Biblioteca(
-    "Biblioteca Universitaria",
-    catalogo,
-    politicas,
-    canal
-)
+    # Crear la biblioteca
+    biblioteca = Biblioteca(
+        "Biblioteca Universitaria",
+        catalogo,
+        politicas,
+        canal
+    )
+
+    return biblioteca
 
 
 
