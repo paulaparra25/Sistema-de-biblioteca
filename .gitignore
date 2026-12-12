@@ -1,0 +1,28 @@
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Variables de entorno y contraseñas
+.env
+.env.*
+
+# Excepción para plantilla de variables
+!.env.example
+
+# Pruebas
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Configuración local
+.vscode/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
